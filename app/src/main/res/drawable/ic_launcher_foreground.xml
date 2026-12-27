@@ -1,0 +1,101 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <!-- 方案 40「光晕柔边」：23 号青→白玻璃圆不变，圆外叠更宽更强的青色渐隐光晕化开硬边；整体缩放 0.82 居中 -->
+    <group
+        android:scaleX="0.82"
+        android:scaleY="0.82"
+        android:translateX="46.1"
+        android:translateY="46.1">
+        <!-- 外层宽青光晕：向背景柔和渐隐 -->
+        <path android:pathData="M256,272 m-212,0 a212,212 0 1,0 424,0 a212,212 0 1,0 -424,0">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="256"
+                    android:centerY="272"
+                    android:gradientRadius="212"
+                    android:startColor="#B87CEEFF"
+                    android:centerColor="#945BE9FF"
+                    android:endColor="#006D8BFF" />
+            </aapt:attr>
+        </path>
+        <!-- 中层青光晕：加强圆边外围青色 -->
+        <path android:pathData="M256,272 m-196,0 a196,196 0 1,0 392,0 a196,196 0 1,0 -392,0">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="256"
+                    android:centerY="272"
+                    android:gradientRadius="196"
+                    android:startColor="#A85BE9FF"
+                    android:centerColor="#A05BE9FF"
+                    android:endColor="#005BE9FF" />
+            </aapt:attr>
+        </path>
+        <!-- 贴边青色接续：托住玻璃圆硬边，化开边界 -->
+        <path android:pathData="M256,272 m-182,0 a182,182 0 1,0 364,0 a182,182 0 1,0 -364,0">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="256"
+                    android:centerY="272"
+                    android:gradientRadius="182"
+                    android:startColor="#9C5BE9FF"
+                    android:centerColor="#985BE9FF"
+                    android:endColor="#005BE9FF" />
+            </aapt:attr>
+        </path>
+        <!-- 渐变玻璃圆（23 号原样） -->
+        <path android:pathData="M256,272 m-168,0 a168,168 0 1,0 336,0 a168,168 0 1,0 -336,0">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="120"
+                    android:startY="140"
+                    android:endX="392"
+                    android:endY="404"
+                    android:startColor="#FF5BE9FF"
+                    android:endColor="#FFFFFFFF" />
+            </aapt:attr>
+        </path>
+        <!-- 耳朵粒子（探出圆外） -->
+        <path
+            android:pathData="M150,132 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0 M170,112 m-8,0 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0 M190,97 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 M362,132 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0 M342,112 m-8,0 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0 M324,97 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0"
+            android:fillColor="#FF5BE9FF" />
+        <!-- 眼睛（藏青点阵） -->
+        <path
+            android:pathData="M206,288 m-18,0 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0 M306,288 m-18,0 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0"
+            android:fillColor="#FF1F2E6E" />
+        <!-- 鼻子 -->
+        <path
+            android:pathData="M246,322 h20 l-10,14 Z"
+            android:fillColor="#FF1F2E6E"
+            android:strokeColor="#FF1F2E6E"
+            android:strokeWidth="5"
+            android:strokeLineJoin="round" />
+        <!-- 嘴 -->
+        <path
+            android:pathData="M256,336 q-11,15 -25,9 M256,336 q11,15 25,9"
+            android:strokeColor="#FF1F2E6E"
+            android:strokeWidth="7"
+            android:strokeLineCap="round"
+            android:fillColor="#00000000" />
+        <!-- 胡须点阵 -->
+        <path
+            android:pathData="M148,318 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M166,318 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M184,318 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M328,318 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M346,318 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M364,318 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M148,338 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 M166,338 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 M184,338 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 M328,338 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 M346,338 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 M364,338 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 M148,358 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M166,358 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M184,358 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M328,358 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M346,358 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M364,358 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"
+            android:fillColor="#FF1F2E6E"
+            android:fillAlpha="0.85" />
+        <!-- 玻璃高光弧 -->
+        <path
+            android:pathData="M148,182 C172,146 208,124 246,118"
+            android:strokeColor="#FFFFFF"
+            android:strokeAlpha="0.85"
+            android:strokeWidth="12"
+            android:strokeLineCap="round"
+            android:fillColor="#00000000" />
+    </group>
+</vector>

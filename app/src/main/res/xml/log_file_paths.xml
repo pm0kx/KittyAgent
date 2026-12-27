@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <files-path
+        name="logs"
+        path="logs/" />
+    <!-- 文件分享：复制工作区文件到 cache/share/ 后经 FileProvider 分享，兼容 LOCAL/EXTERNAL/SAF 三种工作区。 -->
+    <cache-path
+        name="share"
+        path="share/" />
+    <!-- 聊天拍照：相机拍摄的临时图片落在 cache/camera/ 下。 -->
+    <cache-path
+        name="camera"
+        path="camera/" />
+</paths>
