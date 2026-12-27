@@ -1,6 +1,7 @@
 # KittyAgent 第三方许可
+本项目参考了DroidAgent的UI实现
+在此感谢muzhou07
 
-本项目以 MIT 许可开源，作者：muzhou07。以下第三方组件/参考项目各自遵循其原始许可：
 
 ## 参考与设计来源
 | 项目 | 许可 | 用途 |
@@ -34,4 +35,4 @@
 
 完整依赖许可见构建产物与 Gradle 依赖树。
 
-作者：muzhou07 · 仓库：<https://github.com/muzhou07/DroidAgent>
+

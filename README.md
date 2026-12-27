@@ -2,17 +2,17 @@
 
 [简体中文](README_zh.md) | **English**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](https://github.com/muzhou07/DroidAgent)
-[![GitHub](https://img.shields.io/badge/GitHub-muzhou07-181717?logo=github)](https://github.com/muzhou07)
+[![License: MIT](LICENSE)
+[![Android](https://github.com/pm0kx/KittyAgent)
+[![GitHub](https://github.com/pm0kx)
 
 KittyAgent is an open-source AI agent that runs natively on Android. It is built with Kotlin and Jetpack Compose, and can manage workspaces, read and write files, run shell commands, fetch web pages, call MCP tools, and spawn subagents from a phone.
 
 > **Project motto: no extra features — just the purest Android AI agent.**
 
-- **Author**: [muzhou07](https://github.com/muzhou07)
-- **Repository**: [muzhou07/DroidAgent](https://github.com/muzhou07/DroidAgent)
-- **Package**: `com.custom.agent`
+- **Author**: [pm0kx](https://github.com/pm0kx)
+- **Repository**: [pm0kx/KittyAgent](https://github.com/pm0kx/KittyAgent)
+- **Package**: `com.kitty.agent`
 - **Version**: `1.7.1`
 - **Requirements**: Android 8.0 (API 26) and above
 - **License**: MIT
@@ -321,11 +321,11 @@ KittyAgent is an independent implementation and is not affiliated with DeepSeek.
 
 ## Author
 
-**muzhou07**
+**pm0kx**
 
-- GitHub: <https://github.com/muzhou07>
-- Project: <https://github.com/muzhou07/DroidAgent>
+- GitHub: <https://github.com/pm0kx>
+- Project: <https://github.com/pm0kx/KittyAgent>
 
 ## License
 
-[MIT](LICENSE) © 2026 muzhou07
+[MIT](LICENSE) © 2026 pm0kx
