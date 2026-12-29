@@ -316,12 +316,15 @@ git tag -a <versionName> -m "Release <versionName> (versionCode <versionCode>)"
 任何变更完成后，检查是否需要同步：
 
 - `README.md`：英文主文档（功能、构建、测试、限制、用法）
+
 - `README_zh.md`：中文版 README，与英文版保持同步
+
 - `SECURITY.md`：安全设计、已知风险、报告渠道
-- `docs/RELEASE_NOTES_v1.6.4.md` 或 `docs/MATURITY_GAP_AND_ROADMAP.md`：当前版本说明、产物与成熟度升级路线
-- `THIRD_PARTY_NOTICES.md`：依赖与参考项目
+
+- `docs/MATURITY_GAP_AND_ROADMAP.md`：当前版本说明、产物与成熟度升级路线
+
 - `AGENTS.md`：开发流程、约束、命令
-- `docs/screenshots/`：UI 变化
+
 - `LICENSE` / 作者信息：仅在项目归属变化时修改
 
 ## 9. 提交与协作

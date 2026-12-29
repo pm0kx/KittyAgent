@@ -59,7 +59,7 @@ UI and interaction are inspired by DeepSeek's [chat-demo](https://github.com/dee
 | `job_list`    | List background jobs of this session               | No                                    |
 | `job_output`  | Read incremental output of a background job        | No                                    |
 | `job_kill`    | Terminate a background job                         | Yes                                   |
-| `web_search`  | Tavily / Bing / baidu / WebView search        | No                                    |
+| `web_search`  | Tavily / Bing / baidu / WebView search             | No                                    |
 | `web_fetch`   | Fetch a page and extract the main content          | No                                    |
 | `todo_write`  | Update the task list                               | No                                    |
 | `task`        | Start a subagent                                   | No (approvals still apply inside)     |
@@ -256,7 +256,7 @@ It connects on save, and tools appear as `mcp_<tool>` (for example `mcp_filesyst
 
 ## Verification
 
-- The v1.7.1 suite has 335 tests. It covers database upgrades from v3–v7 to v8, workspace removal with files preserved, subagent settings and card persistence, named delegation, isolation of custom headers across providers, the terminal provider registry, and the history archive / recall path added in v1.7.0.
+- The v1.7.5 suite has 335 tests. It covers database upgrades from v3–v7 to v8, workspace removal with files preserved, subagent settings and card persistence, named delegation, isolation of custom headers across providers, the terminal provider registry, and the history archive / recall path added in v1.7.0.
 - End-to-end tested on an Android 15 emulator (1080×1920): chat, tool calls, approvals, file writes, shell, MCP, subagents, attachments, web fetching.
 - File operations and shell work in local, shared-storage, and SAF workspaces.
 - Cold start reuses the last workspace; Termux returns exit code 0 for `echo OK` in a shared workspace.
@@ -271,6 +271,7 @@ It connects on save, and tools appear as `mcp_<tool>` (for example `mcp_filesyst
 
 ## Upstream and credits
 
+- [muzhou07/DroidAgent](https://github.com/muzhou07/DroidAgent) (MIT): UI and interaction reference.
 - [deepseek-ai/chat-demo](https://github.com/deepseek-ai/chat-demo) (MIT): UI and interaction reference.
 - [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) (MIT): agent layering, tool calling, MCP, and workspace design reference.
 - [compose-miuix-ui/miuix](https://github.com/compose-miuix-ui/miuix) (Apache-2.0): menu, input, and slider styling reference.

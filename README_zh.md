@@ -256,7 +256,7 @@ wsl -e bash -lc 'export JAVA_HOME=/path/to/jdk17; \
 
 ## 验证
 
-- v1.7.1 的 335 项自动化测试覆盖 v3–v7 升级至 v8、移除工作区时保留文件、子代理设置和卡片持久化、子代理路由、跨提供商请求头隔离、终端 provider 注册表，以及 v1.7.0 新增的历史归档与召回链路。
+- v1.7.5的 335 项自动化测试覆盖 v3–v7 升级至 v8、移除工作区时保留文件、子代理设置和卡片持久化、子代理路由、跨提供商请求头隔离、终端 provider 注册表，以及 v1.7.0 新增的历史归档与召回链路。
 - Android 15 模拟器（1080×1920）完成对话、工具调用、审批、文件写入、Shell、MCP、子代理、附件与网页抓取的端到端测试。
 - 本地、共享存储与 SAF 工作区的文件操作和 Shell 可用。
 - 冷启动沿用上次工作区；Termux 在共享工作区执行 `echo OK` 返回退出码 0。
@@ -271,6 +271,7 @@ wsl -e bash -lc 'export JAVA_HOME=/path/to/jdk17; \
 
 ## 上游与致谢
 
+- [muzhou07/DroidAgent](https://github.com/muzhou07/DroidAgent) (MIT): 界面与交互参考.
 - [deepseek-ai/chat-demo](https://github.com/deepseek-ai/chat-demo)（MIT）：界面与交互参考。
 - [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)（MIT）：Agent 分层、工具调用、MCP 与工作区设计参考。
 - [compose-miuix-ui/miuix](https://github.com/compose-miuix-ui/miuix)（Apache-2.0）：菜单、输入框与滑块风格参考。
