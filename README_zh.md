@@ -2,54 +2,16 @@
 
 **简体中文** | [English](README.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Android](https://github.com/pm0kx/KittyAgent)
-[![GitHub]https://github.com/pm0kx
-
 KittyAgent 是一个运行在 Android 上的开源 AI Agent。应用使用 Kotlin 与 Jetpack Compose 原生实现，可以在手机上管理工作区、读写文件、执行 Shell、抓取网页、调用 MCP 工具和启动子代理。
-
-> **项目格言：拒绝多余功能，只做最纯粹的 Android AI Agent。**
 
 - **作者**：[pm0kx](https://github.com/pm0kx)
 - **仓库**：[pm0kx/KittyAgent](https://github.com/pm0kx/KittyAgent)
 - **包名**：`com.kitty.agent`
-- **版本**：`1.7.4`
+- **版本**：`1.7.5`
 - **系统要求**：Android 8.0（API 26）及以上
 - **许可**：MIT
 
 界面与交互参考 DeepSeek 开源的 [chat-demo](https://github.com/deepseek-ai/chat-demo)，Agent 分层设计参考 [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)，均为 MIT 许可。协议兼容 OpenAI Chat Completions，可用于 DeepSeek、OpenAI、Ollama、LM Studio、vLLM、OneAPI 等服务。
-
-## 截图
-
-| 新对话 | 对话与用量 |
-| --- | --- |
-| ![新对话](docs/screenshots/newchat.png) | ![对话](docs/screenshots/chat.png) |
-
-| 会话与工作区 | 设置 |
-| --- | --- |
-| ![侧栏](docs/screenshots/drawer.png) | ![设置](docs/screenshots/settings.png) |
-
-| 工具管理 | 模型与 API |
-| --- | --- |
-| ![工具管理](docs/screenshots/tools.png) | ![模型与 API](docs/screenshots/model.png) |
-
-| 语言 | Agent 设置 |
-| --- | --- |
-| ![语言](docs/screenshots/language.png) | ![Agent 设置](docs/screenshots/agent.png) |
-
-| 自定义子代理 | 编辑子代理 |
-| --- | --- |
-| ![自定义子代理](docs/screenshots/subagents.png) | ![编辑子代理](docs/screenshots/subagent-editor.png) |
-
-| 首次启动 | 模型配置 |
-| --- | --- |
-| ![首次启动](docs/screenshots/onboarding.png) | ![模型配置](docs/screenshots/onboarding-model.png) |
-
-| Termux 配置（可选） | 配置完成 |
-| --- | --- |
-| ![Termux 配置](docs/screenshots/onboarding-termux.png) | ![配置完成](docs/screenshots/onboarding-done.png) |
-
-截图用于展示界面，实际布局与版本信息以安装包为准。
 
 ## 功能
 
@@ -63,7 +25,7 @@ KittyAgent 是一个运行在 Android 上的开源 AI Agent。应用使用 Kotli
 - 重新生成、停止生成、复制回答。
 - 思考强度 None / Low / High / Max（默认 High），可在设置与输入区切换，通过 `reasoning_effort` 发送。
 - 输入区模型切换：从已启用提供商及其模型中选择，点「完成」后生效。
-- 首次启动进入引导页：连接提供商并选择模型、可选配置 Termux（安装状态、RUN_COMMAND 权限、可复制的配置命令）、选择默认权限模式，最后进入完成页；可跳过，不影响进入对话；已有可用配置的旧版本用户不会看到。
+- 首次启动进入引导页：连接提供商并选择模型、终端选择、选择默认权限模式，最后进入完成页；可跳过，不影响进入对话；已有可用配置的旧版本用户不会看到。
 - 多提供商与多模型：每个提供商保存名称、Base URL、API Key 与任意数量模型；名称必填且唯一（默认按域名生成，如 Deepseek），Base URL 缺少协议时自动补 `https://`；HTTPS 失败会直接报错，不会自动降级为明文 HTTP。模型列表从 `GET /models` 拉取，可刷新，也可手动添加。编辑提供商弹窗中的修改只是草稿，必须点击「保存」才会写入；直接返回会丢弃修改。多个提供商可同时启用；模型选择弹窗只列出已启用且有模型的提供商，状态点为绿色（连接正常）、红色（连接失败）、灰色（已关闭）。允许关闭最后一个已启用提供商；没有可用模型时明确显示，不再沿用旧模型；旧的单提供商配置会自动迁移。
 - Plan / Action 模式切换：Plan 只进行分析、阅读、搜索与规划，运行期不注册写入与命令工具；Action 执行完整任务。输入区图标位于思考强度左侧，设置 → Agent 设置中也可切换。
 - 思考过程默认折叠；当前推理自动展开，支持同时展开多个思考块。
@@ -84,24 +46,24 @@ KittyAgent 是一个运行在 Android 上的开源 AI Agent。应用使用 Kotli
 
 ### Agent 工具
 
-| 工具 | 能力 | 审批 |
-| --- | --- | --- |
-| `read_file` | 带行号读取文本，支持 offset/limit | 否 |
-| `write_file` | 创建或覆盖文件 | 是 |
-| `edit_file` | 精确字符串替换 | 是 |
-| `list_dir` | 浏览目录 | 否 |
-| `glob` | 按 glob 模式查找文件 | 否 |
-| `grep` | 正则搜索文件内容 | 否 |
-| `delete_file` | 删除文件或目录 | 是 |
-| `run_shell` | 执行 Shell 命令，支持后台任务 | 是 |
-| `job_list` | 列出本会话后台任务 | 否 |
-| `job_output` | 读取后台任务增量输出 | 否 |
-| `job_kill` | 终止后台任务 | 是 |
-| `web_search` | Tavily / Bing / DuckDuckGo / WebView 搜索 | 否 |
-| `web_fetch` | 抓取网页并提取正文 | 否 |
-| `todo_write` | 更新任务清单 | 否 |
-| `task` | 启动子代理 | 否（子代理内部仍审批） |
-| `mcp_<tool>` | MCP 服务器提供的工具 | 默认是，`readOnlyHint` 除外 |
+| 工具          | 能力                                 | 审批                        |
+| ------------- | ------------------------------------ | --------------------------- |
+| `read_file`   | 带行号读取文本，支持 offset/limit    | 否                          |
+| `write_file`  | 创建或覆盖文件                       | 是                          |
+| `edit_file`   | 精确字符串替换                       | 是                          |
+| `list_dir`    | 浏览目录                             | 否                          |
+| `glob`        | 按 glob 模式查找文件                 | 否                          |
+| `grep`        | 正则搜索文件内容                     | 否                          |
+| `delete_file` | 删除文件或目录                       | 是                          |
+| `run_shell`   | 执行 Shell 命令，支持后台任务        | 是                          |
+| `job_list`    | 列出本会话后台任务                   | 否                          |
+| `job_output`  | 读取后台任务增量输出                 | 否                          |
+| `job_kill`    | 终止后台任务                         | 是                          |
+| `web_search`  | Tavily / Bing / baidu / WebView 搜索 | 否                          |
+| `web_fetch`   | 抓取网页并提取正文                   | 否                          |
+| `todo_write`  | 更新任务清单                         | 否                          |
+| `task`        | 启动子代理                           | 否（子代理内部仍审批）      |
+| `mcp_<tool>`  | MCP 服务器提供的工具                 | 默认是，`readOnlyHint` 除外 |
 
 设置 → Agent → 工具管理 可逐个开关内置工具与已连接 MCP 服务器提供的工具；每项显示显示名与模型调用的原始工具名，关闭后不会注册给模型，下次发送消息生效。
 
@@ -129,7 +91,7 @@ KittyAgent 是一个运行在 Android 上的开源 AI Agent。应用使用 Kotli
 
 ### MCP
 
-- 支持 Streamable HTTP（MCP 2025-03-26）：`initialize`、`tools/list`（分页）、`tools/call`。
+- 支持MCP标准接入：`initialize`、`tools/list`（分页）、`tools/call`。
 - 读取并使用 `Mcp-Session-Id` 与 `MCP-Protocol-Version`，兼容 JSON 与 SSE 响应。
 - 服务器支持启用/禁用、请求头配置与连接状态查看。
 - 工具调用名只由工具自身名称决定：`mcp_<tool>`，仅保留 ASCII 字符；重名工具自动追加序号，不再受服务器配置名影响。
@@ -164,7 +126,7 @@ KittyAgent 是一个运行在 Android 上的开源 AI Agent。应用使用 Kotli
 ```
 app/                     Android UI 与应用层
   ui/chat                聊天、输入区、审批面板、工具卡片
-  ui/onboarding          首次启动引导：提供商、模型、Termux、权限、完成页
+  ui/onboarding          首次启动引导：提供商、模型、Terminal、权限、完成页
   ui/markdown            Markdown 渲染与代码高亮
   ui/settings            设置骨架、路由与功能子页
   ui/files, ui/terminal  文件管理器、编辑器、终端
@@ -306,8 +268,6 @@ wsl -e bash -lc 'export JAVA_HOME=/path/to/jdk17; \
 
 - [AGENTS.md](AGENTS.md)：开发指南、代码结构、约束与发布流程。
 - [SECURITY.md](SECURITY.md)：安全策略、漏洞报告与已知风险。
-- [docs/RELEASE_NOTES_v1.5.0.md](docs/RELEASE_NOTES_v1.5.0.md)：v1.5.0 发布说明。
-- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)：第三方许可。
 
 ## 上游与致谢
 

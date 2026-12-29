@@ -2,54 +2,16 @@
 
 [简体中文](README_zh.md) | **English**
 
-[![License: MIT](LICENSE)
-[![Android](https://github.com/pm0kx/KittyAgent)
-[![GitHub](https://github.com/pm0kx)
-
 KittyAgent is an open-source AI agent that runs natively on Android. It is built with Kotlin and Jetpack Compose, and can manage workspaces, read and write files, run shell commands, fetch web pages, call MCP tools, and spawn subagents from a phone.
-
-> **Project motto: no extra features — just the purest Android AI agent.**
 
 - **Author**: [pm0kx](https://github.com/pm0kx)
 - **Repository**: [pm0kx/KittyAgent](https://github.com/pm0kx/KittyAgent)
 - **Package**: `com.kitty.agent`
-- **Version**: `1.7.1`
+- **Version**: `1.7.5`
 - **Requirements**: Android 8.0 (API 26) and above
 - **License**: MIT
 
 UI and interaction are inspired by DeepSeek's [chat-demo](https://github.com/deepseek-ai/chat-demo); the agent layering follows [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness). Both are MIT licensed. The protocol is compatible with OpenAI Chat Completions, so DeepSeek, OpenAI, Ollama, LM Studio, vLLM, and OneAPI all work.
-
-## Screenshots
-
-| New chat | Conversation and usage |
-| --- | --- |
-| ![New chat](docs/screenshots/newchat.png) | ![Conversation](docs/screenshots/chat.png) |
-
-| Sessions and workspaces | Settings |
-| --- | --- |
-| ![Drawer](docs/screenshots/drawer.png) | ![Settings](docs/screenshots/settings.png) |
-
-| Tool management | Model and API |
-| --- | --- |
-| ![Tools](docs/screenshots/tools.png) | ![Model](docs/screenshots/model.png) |
-
-| Language | Agent settings |
-| --- | --- |
-| ![Language](docs/screenshots/language.png) | ![Agent settings](docs/screenshots/agent.png) |
-
-| Custom subagents | Subagent editor |
-| --- | --- |
-| ![Custom subagents](docs/screenshots/subagents.png) | ![Subagent editor](docs/screenshots/subagent-editor.png) |
-
-| First launch | Model setup |
-| --- | --- |
-| ![Onboarding](docs/screenshots/onboarding.png) | ![Model setup](docs/screenshots/onboarding-model.png) |
-
-| Termux setup (optional) | Ready to use |
-| --- | --- |
-| ![Termux setup](docs/screenshots/onboarding-termux.png) | ![Ready](docs/screenshots/onboarding-done.png) |
-
-Screenshots are illustrative; layout and version details may vary by device and build.
 
 ## Features
 
@@ -84,24 +46,24 @@ Screenshots are illustrative; layout and version details may vary by device and 
 
 ### Agent tools
 
-| Tool | Capability | Approval |
-| --- | --- | --- |
-| `read_file` | Read text with line numbers, supports offset/limit | No |
-| `write_file` | Create or overwrite a file | Yes |
-| `edit_file` | Exact string replacement | Yes |
-| `list_dir` | List a directory | No |
-| `glob` | Find files by glob pattern | No |
-| `grep` | Regex search file contents | No |
-| `delete_file` | Delete a file or directory | Yes |
-| `run_shell` | Run shell commands, background jobs supported | Yes |
-| `job_list` | List background jobs of this session | No |
-| `job_output` | Read incremental output of a background job | No |
-| `job_kill` | Terminate a background job | Yes |
-| `web_search` | Tavily / Bing / DuckDuckGo / WebView search | No |
-| `web_fetch` | Fetch a page and extract the main content | No |
-| `todo_write` | Update the task list | No |
-| `task` | Start a subagent | No (approvals still apply inside) |
-| `mcp_<tool>` | Tools provided by MCP servers | Yes by default, except `readOnlyHint` |
+| Tool          | Capability                                         | Approval                              |
+| ------------- | -------------------------------------------------- | ------------------------------------- |
+| `read_file`   | Read text with line numbers, supports offset/limit | No                                    |
+| `write_file`  | Create or overwrite a file                         | Yes                                   |
+| `edit_file`   | Exact string replacement                           | Yes                                   |
+| `list_dir`    | List a directory                                   | No                                    |
+| `glob`        | Find files by glob pattern                         | No                                    |
+| `grep`        | Regex search file contents                         | No                                    |
+| `delete_file` | Delete a file or directory                         | Yes                                   |
+| `run_shell`   | Run shell commands, background jobs supported      | Yes                                   |
+| `job_list`    | List background jobs of this session               | No                                    |
+| `job_output`  | Read incremental output of a background job        | No                                    |
+| `job_kill`    | Terminate a background job                         | Yes                                   |
+| `web_search`  | Tavily / Bing / baidu / WebView search        | No                                    |
+| `web_fetch`   | Fetch a page and extract the main content          | No                                    |
+| `todo_write`  | Update the task list                               | No                                    |
+| `task`        | Start a subagent                                   | No (approvals still apply inside)     |
+| `mcp_<tool>`  | Tools provided by MCP servers                      | Yes by default, except `readOnlyHint` |
 
 Settings → Agent → Tool management toggles each built-in tool and every tool from connected MCP servers. Each row shows the display name and the model-facing call name; disabled tools are not registered for the next message.
 
@@ -306,8 +268,6 @@ It connects on save, and tools appear as `mcp_<tool>` (for example `mcp_filesyst
 
 - [AGENTS.md](AGENTS.md): development guide, code structure, constraints, release process.
 - [SECURITY.md](SECURITY.md): security policy, vulnerability reporting, known risks.
-- [docs/RELEASE_NOTES_v1.5.0.md](docs/RELEASE_NOTES_v1.5.0.md): v1.5.0 release notes.
-- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): third-party licenses.
 
 ## Upstream and credits
 
